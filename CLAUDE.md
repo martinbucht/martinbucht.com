@@ -11,6 +11,7 @@ The owner does not write code. Before each change, say in one or two plain sente
 - `index.html`: the page and its content.
 - `css/style.css`: the design. Colours, font and main sizes are named variables at the top.
 - `.nojekyll`: empty. Tells GitHub Pages to serve the files exactly as they are.
+- `CNAME`: tells GitHub Pages which domain the page uses. Do not delete it.
 - `README.md`: short public description of the project.
 - `CLAUDE.md`: this file.
 
@@ -33,13 +34,26 @@ Before each release:
 
 GitHub Pages publishes the top folder of the `main` branch. It has been switched on since 29 December 2026, and every change that reaches `main` updates the public page, usually within a few minutes.
 
-Live address: https://martinbucht.github.io/martinbucht.com/
+Live address: https://martinbucht.com (www.martinbucht.com and https://martinbucht.github.io/martinbucht.com/ lead there too).
 
 A change reaches `main` in one of two ways: the owner pushes a commit from their computer, or merges a pull request on GitHub. After merging, run `git pull` on the computer before changing anything there.
 
 Setting on GitHub: Settings > Pages > "Deploy from a branch" > `main` and `/ (root)`.
 
-Later, for the domain: enter martinbucht.com under Settings > Pages > Custom domain, and set the DNS records at the domain provider as GitHub's documentation describes. GitHub then adds a file named `CNAME` to the repository. Keep it, and pull before the next change.
+## Domain
+
+martinbucht.com is registered at Squarespace, which also runs its DNS (the records that say where the domain leads). Hosting is at GitHub Pages; there is no Squarespace website. Set up on 29 December 2026.
+
+| Type | Name | Value | Purpose |
+|---|---|---|---|
+| A | `@` | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 | Lead the domain to GitHub Pages |
+| CNAME | `www` | martinbucht.github.io | Leads www to the same page |
+| TXT | `_github-pages-challenge-martinbucht` | code from GitHub | Proves ownership to GitHub; keep it |
+| MX and TXT | `@` and others | added by Squarespace | E-mail forwarding; keep them |
+
+- Keep Squarespace's own nameservers. The e-mail forwarding depends on them.
+- GitHub obtains and renews the https certificate. The setting is under Settings > Pages > Enforce HTTPS.
+- If the page moves to another host, remove or change the A and www records at the same time, so that nobody else can use the domain.
 
 ## Decisions
 
@@ -50,4 +64,6 @@ Later, for the domain: enter martinbucht.com under Settings > Pages > Custom dom
 - **Links are underlined, with a tap area of at least 48 by 48 px**: easy to recognise and to tap.
 - **Relative path to the stylesheet** (`css/style.css`, without a leading `/`): works from the local folder, the github.io address and the final domain.
 - **Nothing prepared for photography**: it may come later. The simple structure leaves room for it, for example with an `images` folder and a new section in `index.html`.
+- **GitHub Pages as host**: free, needs no further account, and supports the domain with https. On the free plan it requires a public repository.
+- **Domain kept at Squarespace for now**: the registration includes free e-mail forwarding. Do not move it to another registrar before 5 April 2027 without asking the owner.
 - **The repository is public**: never put private information in any file. Older versions stay visible in the history.
