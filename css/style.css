@@ -1,0 +1,88 @@
+/* ---------- Settings: change these to adjust the design ---------- */
+
+:root {
+  /* Colours */
+  --color-background: #f5f7f6; /* the whole page */
+  --color-name: #1d2b2a;       /* your name */
+  --color-link: #2b5c56;       /* the links, and the outline around a selected link */
+
+  /* Font: uses the first one in the list that the visitor's device has */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Sizes: 1rem is normally 16 pixels.
+     clamp(smallest, preferred, largest) grows with the width of the screen (vw). */
+  --size-name: clamp(2.5rem, 1.5rem + 5vw, 5rem);   /* text size of the name */
+  --size-link: 1.25rem;                             /* text size of the links */
+  --space-edge: clamp(1.5rem, 10vw, 10rem);         /* empty space at the screen edges */
+  --space-below-name: 1.5rem;                       /* gap between the name and the links */
+  --space-between-links: 1.5rem;                    /* gap between the links */
+  --tap-size: 3rem;                                 /* smallest height and width of a link's tap area */
+}
+
+/* ---------- Page ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  font-family: var(--font);
+}
+
+/* Fill the screen and centre the content vertically. */
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;  /* for older browsers */
+  min-height: 100svh; /* allows for the address bar on phones */
+  padding: var(--space-edge);
+}
+
+/* ---------- Name ---------- */
+
+h1 {
+  margin: 0;
+  color: var(--color-name);
+  font-size: var(--size-name);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Links ---------- */
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-between-links);
+  margin: var(--space-below-name) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The tap area is larger than the text, so links are easy to hit. */
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--tap-size);
+  min-height: var(--tap-size);
+  color: var(--color-link);
+  font-size: var(--size-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.links a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Visible outline when a link is selected with the keyboard. */
+.links a:focus-visible {
+  outline: 3px solid var(--color-link);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
