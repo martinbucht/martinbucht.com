@@ -31,9 +31,13 @@ Before each release:
 
 ## Release
 
-GitHub Pages publishes the top folder of the `main` branch. Once it is switched on, every push to `main` updates the public page, usually within a few minutes.
+GitHub Pages publishes the top folder of the `main` branch. It has been switched on since 29 December 2026, and every change that reaches `main` updates the public page, usually within a few minutes.
 
-One-time setup on GitHub: Settings > Pages > "Deploy from a branch" > `main` and `/ (root)`.
+Live address: https://martinbucht.github.io/martinbucht.com/
+
+A change reaches `main` in one of two ways: the owner pushes a commit from their computer, or merges a pull request on GitHub. After merging, run `git pull` on the computer before changing anything there.
+
+Setting on GitHub: Settings > Pages > "Deploy from a branch" > `main` and `/ (root)`.
 
 Later, for the domain: enter martinbucht.com under Settings > Pages > Custom domain, and set the DNS records at the domain provider as GitHub's documentation describes. GitHub then adds a file named `CNAME` to the repository. Keep it, and pull before the next change.
 
